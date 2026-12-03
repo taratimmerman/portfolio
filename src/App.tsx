@@ -1,5 +1,7 @@
 import "./App.css";
 
+const icons = `${import.meta.env.BASE_URL}icons.svg`;
+
 function App() {
   return (
     <>
@@ -22,7 +24,7 @@ function App() {
             role="presentation"
             aria-hidden="true"
           >
-            <use href="/icons.svg#linkedin-icon"></use>
+            <use href={`${icons}#linkedin-icon`}></use>
           </svg>
           LinkedIn
         </a>
@@ -38,7 +40,7 @@ function App() {
             role="presentation"
             aria-hidden="true"
           >
-            <use href="/icons.svg#github-icon"></use>
+            <use href={`${icons}#github-icon`}></use>
           </svg>
           GitHub
         </a>
