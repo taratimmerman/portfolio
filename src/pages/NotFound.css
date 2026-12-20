@@ -1,0 +1,32 @@
+.not-found {
+  padding: 48px;
+
+  @media (max-width: 1024px) {
+    padding: 24px;
+  }
+
+  h1 {
+    margin-bottom: 16px;
+  }
+
+  p {
+    margin: 0 0 16px;
+  }
+
+  a {
+    color: var(--text);
+    text-decoration-color: var(--border);
+    text-underline-offset: 4px;
+
+    &:hover,
+    &:focus-visible {
+      color: var(--text-h);
+      text-decoration-color: var(--text-h);
+    }
+
+    &:focus-visible {
+      outline: 1px solid var(--text-h);
+      outline-offset: 4px;
+    }
+  }
+}
