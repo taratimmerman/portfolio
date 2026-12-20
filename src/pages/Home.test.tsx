@@ -29,4 +29,13 @@ describe("Home", () => {
       expect(link).toHaveAttribute("rel", "noopener noreferrer");
     }
   });
+
+  it("does not link to the Rock Paper Scissors Tara page", () => {
+    render(<Home />);
+    expect(
+      screen.getAllByRole("link").some(
+        (link) => link.getAttribute("href") === "/rock-paper-scissors-tara",
+      ),
+    ).toBe(false);
+  });
 });
