@@ -15,6 +15,17 @@ describe("routes", () => {
     expect(screen.getByRole("link", { name: "GitHub" })).toBeInTheDocument();
   });
 
+  it("renders the Rock Paper Scissors Tara page", () => {
+    const router = createMemoryRouter(routes, {
+      initialEntries: ["/rock-paper-scissors-tara"],
+    });
+    render(<RouterProvider router={router} />);
+
+    expect(
+      screen.getByRole("heading", { name: "Rock Paper Scissors Tara" }),
+    ).toBeInTheDocument();
+  });
+
   it("renders the not-found page for an unknown route", () => {
     const router = createMemoryRouter(routes, {
       initialEntries: ["/does-not-exist"],
