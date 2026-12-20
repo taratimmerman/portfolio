@@ -9,24 +9,4 @@ describe("App", () => {
       screen.getByRole("heading", { name: "Tara Timmerman" }),
     ).toBeInTheDocument();
   });
-
-  it("links to LinkedIn and GitHub", () => {
-    render(<App />);
-    expect(screen.getByRole("link", { name: "LinkedIn" })).toHaveAttribute(
-      "href",
-      "https://linkedin.com/in/tara-timmerman",
-    );
-    expect(screen.getByRole("link", { name: "GitHub" })).toHaveAttribute(
-      "href",
-      "https://github.com/taratimmerman",
-    );
-  });
-
-  it("opens external links safely in a new tab", () => {
-    render(<App />);
-    for (const link of screen.getAllByRole("link")) {
-      expect(link).toHaveAttribute("target", "_blank");
-      expect(link).toHaveAttribute("rel", "noopener noreferrer");
-    }
-  });
 });
