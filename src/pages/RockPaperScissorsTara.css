@@ -1,0 +1,7 @@
+.rock-paper-scissors-tara h1 {
+  padding: 48px;
+
+  @media (max-width: 1024px) {
+    padding: 24px;
+  }
+}
