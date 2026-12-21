@@ -1,4 +1,4 @@
-import "../App.css";
+import "../../App.css";
 
 const icons = `${import.meta.env.BASE_URL}icons.svg`;
 
@@ -43,6 +43,22 @@ function Home() {
             <use href={`${icons}#github-icon`}></use>
           </svg>
           GitHub
+        </a>
+        <a
+          href="https://dev.to/taratimmerman"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <svg
+            className="icon"
+            width="16"
+            height="16"
+            role="presentation"
+            aria-hidden="true"
+          >
+            <use href={`${icons}#devto-icon`}></use>
+          </svg>
+          DEV
         </a>
       </footer>
     </>

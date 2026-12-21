@@ -1,4 +1,4 @@
-import ProjectShowcase from "../components/ProjectShowcase/ProjectShowcase";
+import ProjectShowcase from "../../components/ProjectShowcase/ProjectShowcase";
 import "./RockPaperScissorsTara.css";
 
 function RockPaperScissorsTara() {
