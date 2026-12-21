@@ -1,5 +1,5 @@
 import { useHref, useLinkClickHandler } from "react-router";
-import { ROUTES } from "../routePaths";
+import { ROUTES } from "../../router/routePaths";
 import "./NotFound.css";
 
 function NotFound() {

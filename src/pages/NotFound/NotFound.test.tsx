@@ -2,15 +2,14 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { createMemoryRouter, RouterProvider } from "react-router";
 import { describe, expect, it } from "vitest";
-import { routes } from "../routes";
+import { routes } from "../../router/routes";
 import NotFound from "./NotFound";
 
 describe("NotFound", () => {
   it("renders a heading and a link back to the homepage", () => {
-    const router = createMemoryRouter(
-      [{ path: "*", element: <NotFound /> }],
-      { initialEntries: ["/does-not-exist"] },
-    );
+    const router = createMemoryRouter([{ path: "*", element: <NotFound /> }], {
+      initialEntries: ["/does-not-exist"],
+    });
     render(<RouterProvider router={router} />);
 
     expect(
@@ -35,16 +34,16 @@ describe("NotFound", () => {
 
   it("navigates to the homepage when the link is clicked", async () => {
     const router = createMemoryRouter(routes, {
-    initialEntries: ["/does-not-exist"],
+      initialEntries: ["/does-not-exist"],
     });
     render(<RouterProvider router={router} />);
 
     await userEvent.click(
-    screen.getByRole("link", { name: "Back to homepage" }),
+      screen.getByRole("link", { name: "Back to homepage" }),
     );
 
     expect(
-    screen.getByRole("heading", { name: "Tara Timmerman" }),
+      screen.getByRole("heading", { name: "Tara Timmerman" }),
     ).toBeInTheDocument();
   });
 });
