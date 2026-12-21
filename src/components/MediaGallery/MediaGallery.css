@@ -1,0 +1,16 @@
+.media-gallery {
+  display: grid;
+  gap: 16px;
+  width: 100%;
+  min-width: 0;
+}
+
+.media-gallery__empty {
+  display: grid;
+  aspect-ratio: 16 / 9;
+  place-items: center;
+  box-sizing: border-box;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text-h);
+}
