@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-labelledby="title">
+  <title id="title">Placeholder 2</title>
+  <rect width="640" height="400" fill="#ededed"/>
+  <rect x="90" y="65" width="460" height="270" rx="18" fill="#d0d0d0"/>
+  <rect x="125" y="100" width="390" height="22" rx="11" fill="#b7b7b7"/>
+  <rect x="125" y="151" width="270" height="14" rx="7" fill="#b7b7b7"/>
+  <rect x="125" y="184" width="340" height="14" rx="7" fill="#b7b7b7"/>
+  <rect x="125" y="245" width="118" height="48" rx="10" fill="#aaa"/>
+  <text x="320" y="375" fill="#555" font-family="sans-serif" font-size="28" text-anchor="middle">Placeholder 2</text>
+</svg>
