@@ -1,0 +1,49 @@
+{
+  "id": "placeholder",
+  "title": "Project Title",
+  "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aenean commodo ligula eget dolor.",
+  "releaseDate": "2026-12-20",
+  "logo": {
+    "src": "placeholders/logo.svg",
+    "alt": "Placeholder project logo"
+  },
+  "tags": ["Web Dev", "Front End", "TypeScript"],
+  "media": [
+    {
+      "type": "image",
+      "src": "placeholders/media-1.svg",
+      "alt": "Placeholder 1"
+    },
+    {
+      "type": "image",
+      "src": "placeholders/media-2.svg",
+      "alt": "Placeholder 2"
+    },
+    {
+      "type": "image",
+      "src": "placeholders/media-3.svg",
+      "alt": "Placeholder 3"
+    },
+    {
+      "type": "image",
+      "src": "placeholders/media-4.svg",
+      "alt": "Placeholder 4"
+    },
+    {
+      "type": "image",
+      "src": "placeholders/media-5.svg",
+      "alt": "Placeholder 5"
+    },
+    {
+      "type": "image",
+      "src": "placeholders/media-6.svg",
+      "alt": "Placeholder 6"
+    },
+    {
+      "type": "video",
+      "src": "placeholders/media-7.mp4",
+      "alt": "Placeholder 7",
+      "poster": "placeholders/media-7-poster.svg"
+    }
+  ]
+}

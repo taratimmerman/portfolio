@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-labelledby="title">
+  <title id="title">Placeholder 5</title>
+  <rect width="640" height="400" fill="#e6e6e6"/>
+  <path d="M110 100h420v200H110z" fill="#ccc"/>
+  <path d="M155 255 245 165l65 64 54-49 120 75H155z" fill="#aaa"/>
+  <circle cx="440" cy="145" r="24" fill="#aaa"/>
+  <text x="320" y="360" fill="#555" font-family="sans-serif" font-size="28" text-anchor="middle">Placeholder 5</text>
+</svg>
