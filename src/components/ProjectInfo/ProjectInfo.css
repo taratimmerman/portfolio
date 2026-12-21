@@ -1,0 +1,26 @@
+.project-info {
+  border: 1px solid var(--border);
+  padding: 24px;
+
+  @media (max-width: 1024px) {
+    padding: 16px;
+  }
+}
+
+.project-info h2 {
+  overflow-wrap: anywhere;
+  color: var(--text-h);
+  font-family: var(--sans);
+  font-size: 30px;
+  font-weight: 300;
+  line-height: 1.2;
+  margin: 0 0 16px;
+}
+
+.project-info__description {
+  margin: 0 0 16px;
+}
+
+.project-info__release-date {
+  margin: 0;
+}
