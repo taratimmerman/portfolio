@@ -1,0 +1,34 @@
+.project-section {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.project-section__heading {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.project-section__eyebrow {
+  margin: 0;
+  color: var(--text);
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.project-section h2 {
+  overflow-wrap: anywhere;
+  margin: 0;
+  color: var(--text-h);
+  font-family: var(--sans);
+  font-size: 30px;
+  font-weight: 300;
+  line-height: 1.2;
+}
+
+.project-section__intro {
+  max-width: 640px;
+  margin: 0;
+}
