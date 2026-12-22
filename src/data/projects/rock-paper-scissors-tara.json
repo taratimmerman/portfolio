@@ -4,7 +4,7 @@
   "description": "Arcade-inspired Rock Paper Scissors web app game with a twist.",
   "releaseDate": "2026-12-22",
   "logo": {
-    "src": "public/rockPaperScissorsTara/rpst-logo.png",
+    "src": "rockPaperScissorsTara/rpst-logo.png",
     "alt": "Rock Paper Scissors Tara logo"
   },
   "tags": [
@@ -18,49 +18,49 @@
   "media": [
     {
       "type": "video",
-      "src": "public/rockPaperScissorsTara/rpst-gameplay.mp4",
+      "src": "rockPaperScissorsTara/rpst-gameplay.mp4",
       "alt": "Rock Paper Scissors Tara gameplay video",
-      "poster": "public/rockPaperScissorsTara/rpst-gameplay-light.png"
+      "poster": "rockPaperScissorsTara/rpst-gameplay-light.png"
     },
     {
       "type": "image",
-      "src": "public/rockPaperScissorsTara/rpst-gameplay-dark.png",
+      "src": "rockPaperScissorsTara/rpst-gameplay-dark.png",
       "alt": "Rock Paper Scissors Tara gameplay screenshot in dark mode"
     },
     {
       "type": "image",
-      "src": "public/rockPaperScissorsTara/game-container-sketch.png",
+      "src": "rockPaperScissorsTara/game-container-sketch.png",
       "alt": "Early user interface design whiteboard sketch"
     },
     {
       "type": "video",
-      "src": "public/rockPaperScissorsTara/rpst-ui-v1.mp4",
+      "src": "rockPaperScissorsTara/rpst-ui-v1.mp4",
       "alt": "Early user interface development 1",
-      "poster": "public/rockPaperScissorsTara/rpst-logo.png"
+      "poster": "rockPaperScissorsTara/rpst-logo.png"
     },
     {
       "type": "video",
-      "src": "public/rockPaperScissorsTara/rpst-ui-v2.mp4",
+      "src": "rockPaperScissorsTara/rpst-ui-v2.mp4",
       "alt": "Early user interface development 2",
-      "poster": "public/rockPaperScissorsTara/rpst-logo.png"
+      "poster": "rockPaperScissorsTara/rpst-logo.png"
     },
     {
       "type": "video",
-      "src": "public/rockPaperScissorsTara/rpst-ui-v3.mp4",
+      "src": "rockPaperScissorsTara/rpst-ui-v3.mp4",
       "alt": "Early user interface development 3",
-      "poster": "public/rockPaperScissorsTara/rpst-logo.png"
+      "poster": "rockPaperScissorsTara/rpst-logo.png"
     },
     {
       "type": "video",
-      "src": "public/rockPaperScissorsTara/rpst-ui-v4.mp4",
+      "src": "rockPaperScissorsTara/rpst-ui-v4.mp4",
       "alt": "Early user interface development 4",
-      "poster": "public/rockPaperScissorsTara/rpst-logo.png"
+      "poster": "rockPaperScissorsTara/rpst-logo.png"
     },
     {
       "type": "video",
-      "src": "public/rockPaperScissorsTara/rpst-ui-v5.mp4",
+      "src": "rockPaperScissorsTara/rpst-ui-v5.mp4",
       "alt": "Early user interface development 5",
-      "poster": "public/rockPaperScissorsTara/rpst-logo.png"
+      "poster": "rockPaperScissorsTara/rpst-logo.png"
     }
   ],
   "stats": [
@@ -153,13 +153,13 @@
     "items": [
       {
         "type": "video",
-        "src": "public/rockPaperScissorsTara/tara_coding_timelapse.mp4",
+        "src": "rockPaperScissorsTara/tara_coding_timelapse.mp4",
         "alt": "Coding timelapse video",
         "caption": "Me finishing the 71 hour course."
       },
       {
         "type": "image",
-        "src": "public/rockPaperScissorsTara/javascriptCert.jpg",
+        "src": "rockPaperScissorsTara/javascriptCert.jpg",
         "alt": "JavaScript certification",
         "caption": "Certification acheived! Great way to start 2025."
       }
