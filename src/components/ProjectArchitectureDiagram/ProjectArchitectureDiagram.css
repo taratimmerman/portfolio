@@ -1,0 +1,75 @@
+.project-architecture-diagram {
+  margin: 0;
+  padding: 24px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+}
+
+.project-architecture-diagram__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 16px;
+}
+
+.project-architecture-diagram__column {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.project-architecture-diagram__node {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  padding: 16px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+}
+
+.project-architecture-diagram__node--default {
+  border: 1px solid var(--border);
+}
+
+.project-architecture-diagram__node--emphasis {
+  border: 1px solid var(--text-h);
+}
+
+.project-architecture-diagram__node--interface {
+  border: 1px dashed var(--border);
+}
+
+.project-architecture-diagram__label,
+.project-architecture-diagram__description {
+  overflow-wrap: anywhere;
+}
+
+.project-architecture-diagram__label {
+  color: var(--text-h);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.25;
+}
+
+.project-architecture-diagram__description {
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.project-architecture-diagram__caption {
+  margin-top: 16px;
+  color: var(--text);
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 1024px) {
+  .project-architecture-diagram {
+    padding: 16px;
+  }
+}
