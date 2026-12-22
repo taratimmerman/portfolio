@@ -1,0 +1,39 @@
+.project-figures {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.project-figures__card {
+  min-width: 0;
+  border: 1px solid var(--border);
+}
+
+.project-figures__figure {
+  margin: 0;
+}
+
+.project-figures__image {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+  border: 1px solid var(--border);
+  background: var(--bg);
+}
+
+.project-figures__caption {
+  padding: 16px;
+  color: var(--text);
+  font-size: 14px;
+}
+
+@media (max-width: 1024px) {
+  .project-figures {
+    gap: 16px;
+  }
+}
