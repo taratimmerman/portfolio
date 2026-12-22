@@ -1,0 +1,38 @@
+.project-stats {
+  border: 1px solid var(--border);
+}
+
+.project-stats__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 1px;
+  margin: 0;
+  background: var(--border);
+}
+
+.project-stats__item {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 4px;
+  min-width: 0;
+  padding: 24px;
+  background: var(--bg);
+
+  @media (max-width: 1024px) {
+    padding: 16px;
+  }
+}
+
+.project-stats__value {
+  margin: 0;
+  color: var(--text-h);
+  font-size: 30px;
+  font-weight: 300;
+  overflow-wrap: anywhere;
+}
+
+.project-stats__label {
+  color: var(--text);
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
