@@ -51,4 +51,54 @@ describe("resolveProjectAssets", () => {
     });
     expect(project).toEqual(originalProject);
   });
+
+  it("resolves figure sources and preserves figure metadata without mutating the project", () => {
+    const project = {
+      id: "project-3",
+      title: "Figures project",
+      figures: {
+        eyebrow: "Selected work",
+        title: "Figure title",
+        items: [
+          {
+            src: "placeholders/a.svg",
+            alt: "Placeholder figure",
+            caption: "Figure caption",
+            link: "https://example.com/figure",
+          },
+          {
+            src: "https://example.com/image.svg",
+            alt: "Remote figure",
+          },
+        ],
+      },
+    };
+    const originalProject = structuredClone(project);
+
+    const resolved = resolveProjectAssets(project, "/portfolio/");
+
+    expect(resolved.figures).toEqual({
+      ...project.figures,
+      items: [
+        {
+          ...project.figures.items[0],
+          src: "/portfolio/placeholders/a.svg",
+        },
+        project.figures.items[1],
+      ],
+    });
+    expect(project).toEqual(originalProject);
+  });
+
+  it("resolves relative figure sources with the root base", () => {
+    const project = {
+      figures: {
+        items: [{ src: "placeholders/a.svg" }],
+      },
+    };
+
+    expect(resolveProjectAssets(project, "/").figures.items[0].src).toBe(
+      "/placeholders/a.svg",
+    );
+  });
 });

@@ -8,6 +8,7 @@ type ProjectMedia = {
 export type ProjectData = {
   logo?: { src: string } | null;
   media?: ProjectMedia[];
+  figures?: { items: { src: string }[] };
 };
 
 export function resolveProjectAssets<T extends ProjectData>(
@@ -33,6 +34,17 @@ export function resolveProjectAssets<T extends ProjectData>(
               ? { poster: resolveMediaSrc(media.poster, baseUrl) }
               : {}),
           })),
+        }
+      : {}),
+    ...(project.figures
+      ? {
+          figures: {
+            ...project.figures,
+            items: project.figures.items.map((item) => ({
+              ...item,
+              src: resolveMediaSrc(item.src, baseUrl),
+            })),
+          },
         }
       : {}),
   };
