@@ -47,6 +47,66 @@ describe("parseProjectData", () => {
     expect(parseProjectData(fullProject)).toEqual(fullProject);
   });
 
+  it("parses all project detail sections without changing them", () => {
+    const project = {
+      ...minimalProject,
+      stats: [{ value: "10k+", label: "Monthly users" }],
+      architecture: {
+        eyebrow: "Under the hood",
+        title: "System architecture",
+        intro: "How the pieces fit together.",
+        columns: [
+          [
+            { label: "Browser", description: "Client app", variant: "default" },
+            { label: "API", variant: "emphasis" },
+          ],
+          [{ label: "Database", variant: "interface" }],
+        ],
+        caption: "Request flow",
+        decisions: [
+          {
+            title: "Typed contracts",
+            description: "Keep the API contract explicit.",
+            link: { label: "Read the docs", href: "https://example.com/docs" },
+          },
+        ],
+        readMore: {
+          label: "Explore more",
+          links: [{ label: "Source", href: "https://example.com/source" }],
+        },
+      },
+      figures: {
+        eyebrow: "Screens",
+        title: "Product details",
+        items: [{ src: "a.JPG", alt: "Dashboard", caption: "Main dashboard" }],
+      },
+      callToAction: {
+        title: "Try it out",
+        text: "Explore the project.",
+        links: [
+          {
+            label: "Visit the site",
+            href: "https://example.com",
+            variant: "primary",
+          },
+        ],
+      },
+    };
+
+    expect(parseProjectData(project)).toEqual(project);
+  });
+
+  it("accepts empty collections where the schema allows them", () => {
+    const project = {
+      ...minimalProject,
+      stats: [],
+      architecture: { title: "Architecture", columns: [], decisions: [] },
+      figures: { title: "Figures", items: [] },
+    };
+
+    expect(parseProjectData(project)).toEqual(project);
+  });
+
   it.each([null, [], "x"])("rejects a non-object project: %s", (input) => {
     expect(() => parseProjectData(input)).toThrow(Error);
   });
@@ -156,6 +216,187 @@ describe("parseProjectData", () => {
       },
       "media[0].src",
     );
+  });
+
+  it.each([
+    ["stats", "not-an-array", "stats"],
+    ["stats", [null], "stats[0]"],
+    ["stats", [{}], "stats[0].value"],
+    ["stats", [{ value: " ", label: "Count" }], "stats[0].value"],
+    ["stats", [{ value: "10", label: "" }], "stats[0].label"],
+    ["architecture", null, "architecture"],
+    ["architecture", { title: " " }, "architecture.title"],
+    ["architecture", { title: "Title", eyebrow: "" }, "architecture.eyebrow"],
+    ["architecture", { title: "Title", intro: " " }, "architecture.intro"],
+    ["architecture", { title: "Title", columns: "invalid" }, "architecture.columns"],
+    ["architecture", { title: "Title", columns: [[]] }, "architecture.columns[0]"],
+    ["architecture", { title: "Title", columns: [[{}]] }, "architecture.columns[0][0].label"],
+    ["architecture", { title: "Title", columns: [[null]] }, "architecture.columns[0][0]"],
+    [
+      "architecture",
+      { title: "Title", columns: [[{ label: "Node", description: "" }]] },
+      "architecture.columns[0][0].description",
+    ],
+    [
+      "architecture",
+      { title: "Title", columns: [[{ label: "Node", variant: "unknown" }]] },
+      "architecture.columns[0][0].variant",
+    ],
+    ["architecture", { title: "Title", columns: [], caption: " " }, "architecture.caption"],
+    ["architecture", { title: "Title", columns: [], decisions: "invalid" }, "architecture.decisions"],
+    ["architecture", { title: "Title", columns: [], decisions: [null] }, "architecture.decisions[0]"],
+    [
+      "architecture",
+      { title: "Title", columns: [], decisions: [{}] },
+      "architecture.decisions[0].title",
+    ],
+    [
+      "architecture",
+      { title: "Title", columns: [], decisions: [{ title: "Choice", description: " " }] },
+      "architecture.decisions[0].description",
+    ],
+    [
+      "architecture",
+      {
+        title: "Title",
+        columns: [],
+        decisions: [
+          { title: "Valid", description: "Valid" },
+          { title: "Choice", description: "Valid", link: null },
+        ],
+      },
+      "architecture.decisions[1].link",
+    ],
+    [
+      "architecture",
+      { title: "Title", columns: [], readMore: { label: "", links: [] } },
+      "architecture.readMore.label",
+    ],
+    [
+      "architecture",
+      { title: "Title", columns: [], readMore: { label: "More", links: [] } },
+      "architecture.readMore.links",
+    ],
+    [
+      "architecture",
+      {
+        title: "Title",
+        columns: [],
+        readMore: { label: "More", links: [{ label: "Docs", href: "http://example.com" }] },
+      },
+      "architecture.readMore.links[0].href",
+    ],
+    ["figures", null, "figures"],
+    ["figures", { title: "" }, "figures.title"],
+    ["figures", { title: "Title", eyebrow: " " }, "figures.eyebrow"],
+    ["figures", { title: "Title", items: "invalid" }, "figures.items"],
+    ["figures", { title: "Title", items: [{}] }, "figures.items[0].src"],
+    ["figures", { title: "Title", items: [null] }, "figures.items[0]"],
+    [
+      "figures",
+      { title: "Title", items: [{ src: "a.mp4", alt: "Alt", caption: "Caption" }] },
+      "figures.items[0].src",
+    ],
+    [
+      "figures",
+      { title: "Title", items: [{ src: "a", alt: "Alt", caption: "Caption" }] },
+      "figures.items[0].src",
+    ],
+    [
+      "figures",
+      { title: "Title", items: [{ src: "a.jpg", alt: " ", caption: "Caption" }] },
+      "figures.items[0].alt",
+    ],
+    [
+      "figures",
+      { title: "Title", items: [{ src: "a.jpg", alt: "Alt", caption: "" }] },
+      "figures.items[0].caption",
+    ],
+    ["callToAction", null, "callToAction"],
+    ["callToAction", { title: "", text: "Text", links: [] }, "callToAction.title"],
+    ["callToAction", { title: "Title", text: " ", links: [] }, "callToAction.text"],
+    ["callToAction", { title: "Title", text: "Text", links: [] }, "callToAction.links"],
+    ["callToAction", { title: "Title", text: "Text", links: [null] }, "callToAction.links[0]"],
+    [
+      "callToAction",
+      { title: "Title", text: "Text", links: [{}] },
+      "callToAction.links[0].label",
+    ],
+    [
+      "callToAction",
+      { title: "Title", text: "Text", links: [{ label: " ", href: "https://example.com", variant: "primary" }] },
+      "callToAction.links[0].label",
+    ],
+    [
+      "callToAction",
+      {
+        title: "Title",
+        text: "Text",
+        links: [{ label: "Visit", href: "https://example.com", variant: "unknown" }],
+      },
+      "callToAction.links[0].variant",
+    ],
+  ] as const)("rejects invalid %s details at %s", (section, value, path) => {
+    expectPathError({ ...minimalProject, [section]: value }, path);
+  });
+
+  it.each([
+    ["https://example.com/a?b=1", true],
+    ["HTTPS://EXAMPLE.COM", true],
+    ["http://example.com", false],
+    ["javascript:alert(1)", false],
+    ["data:text/html,x", false],
+    ["//example.com", false],
+    ["/relative", false],
+    ["https://", false],
+    [" https://example.com", false],
+    ["https://example.com ", false],
+  ])("validates secure absolute href %s", (href, valid) => {
+    const project = {
+      ...minimalProject,
+      callToAction: {
+        title: "Title",
+        text: "Text",
+        links: [{ label: "Visit", href, variant: "primary" }],
+      },
+    };
+
+    if (valid) {
+      expect(parseProjectData(project)).toEqual(project);
+    } else {
+      expectPathError(project, "callToAction.links[0].href");
+    }
+  });
+
+  it("reports invalid hrefs from separate sections together", () => {
+    const input = {
+      ...minimalProject,
+      architecture: {
+        title: "Architecture",
+        columns: [],
+        decisions: [
+          {
+            title: "Choice",
+            description: "Description",
+            link: { label: "Details", href: "http://example.com" },
+          },
+        ],
+      },
+      callToAction: {
+        title: "Title",
+        text: "Text",
+        links: [{ label: "Visit", href: " ", variant: "primary" }],
+      },
+    };
+
+    try {
+      parseProjectData(input);
+      throw new Error("Expected parseProjectData to throw");
+    } catch (error) {
+      expect(error).toBeInstanceOf(Error);
+      expect((error as Error).message).toContain("architecture.decisions[0].link.href");
+      expect((error as Error).message).toContain("callToAction.links[0].href");
+    }
   });
 
   it("reports all invalid fields in one error", () => {
