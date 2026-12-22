@@ -10,20 +10,35 @@
 .project-figures__card {
   min-width: 0;
   border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
 }
 
 .project-figures__figure {
   margin: 0;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
 }
 
+.project-figures__media,
 .project-figures__image {
   display: block;
   box-sizing: border-box;
   width: 100%;
   aspect-ratio: 4 / 3;
-  object-fit: contain;
   border: 1px solid var(--border);
   background: var(--bg);
+}
+
+.project-figures__image {
+  object-fit: contain;
+}
+
+.project-figures__video {
+  max-height: 480px;
+  object-fit: contain;
+  background: var(--surface, #0d1117);
 }
 
 .project-figures__caption {
@@ -35,5 +50,9 @@
 @media (max-width: 1024px) {
   .project-figures {
     gap: 16px;
+  }
+
+  .project-figures__video {
+    max-height: 360px;
   }
 }

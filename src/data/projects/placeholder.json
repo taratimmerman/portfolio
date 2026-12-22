@@ -116,11 +116,13 @@
     "title": "Figures Title",
     "items": [
       {
+        "type": "image",
         "src": "placeholders/media-1.svg",
         "alt": "Placeholder figure 1",
         "caption": "A short caption for placeholder figure 1."
       },
       {
+        "type": "image",
         "src": "placeholders/media-2.svg",
         "alt": "Placeholder figure 2",
         "caption": "A short caption for placeholder figure 2."
