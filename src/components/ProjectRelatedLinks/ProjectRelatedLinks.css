@@ -1,0 +1,29 @@
+.project-related-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 24px;
+}
+
+.project-related-links__label {
+  flex: 0 0 auto;
+  margin: 0;
+  color: var(--text);
+  font-size: 14px;
+}
+
+.project-related-links__list {
+  display: inline-flex;
+  flex: 1 1 0;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.project-related-links__item {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
