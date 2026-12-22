@@ -78,7 +78,21 @@ describe("parseProjectData", () => {
       figures: {
         eyebrow: "Screens",
         title: "Product details",
-        items: [{ src: "a.JPG", alt: "Dashboard", caption: "Main dashboard" }],
+        items: [
+          {
+            type: "image",
+            src: "a.JPG",
+            alt: "Dashboard",
+            caption: "Main dashboard",
+          },
+          {
+            type: "video",
+            src: "demo.mp4",
+            poster: "poster.png",
+            alt: "Gameplay reel",
+            caption: "Live round",
+          },
+        ],
       },
       callToAction: {
         title: "Try it out",
@@ -201,7 +215,12 @@ describe("parseProjectData", () => {
       {
         ...minimalProject,
         media: [
-          { type: "image", src: "photo.jpg", alt: "A photo", poster: "poster.jpg" },
+          {
+            type: "image",
+            src: "photo.jpg",
+            alt: "A photo",
+            poster: "poster.jpg",
+          },
         ],
       },
       "media[0].poster",
@@ -228,10 +247,26 @@ describe("parseProjectData", () => {
     ["architecture", { title: " " }, "architecture.title"],
     ["architecture", { title: "Title", eyebrow: "" }, "architecture.eyebrow"],
     ["architecture", { title: "Title", intro: " " }, "architecture.intro"],
-    ["architecture", { title: "Title", columns: "invalid" }, "architecture.columns"],
-    ["architecture", { title: "Title", columns: [[]] }, "architecture.columns[0]"],
-    ["architecture", { title: "Title", columns: [[{}]] }, "architecture.columns[0][0].label"],
-    ["architecture", { title: "Title", columns: [[null]] }, "architecture.columns[0][0]"],
+    [
+      "architecture",
+      { title: "Title", columns: "invalid" },
+      "architecture.columns",
+    ],
+    [
+      "architecture",
+      { title: "Title", columns: [[]] },
+      "architecture.columns[0]",
+    ],
+    [
+      "architecture",
+      { title: "Title", columns: [[{}]] },
+      "architecture.columns[0][0].label",
+    ],
+    [
+      "architecture",
+      { title: "Title", columns: [[null]] },
+      "architecture.columns[0][0]",
+    ],
     [
       "architecture",
       { title: "Title", columns: [[{ label: "Node", description: "" }]] },
@@ -242,9 +277,21 @@ describe("parseProjectData", () => {
       { title: "Title", columns: [[{ label: "Node", variant: "unknown" }]] },
       "architecture.columns[0][0].variant",
     ],
-    ["architecture", { title: "Title", columns: [], caption: " " }, "architecture.caption"],
-    ["architecture", { title: "Title", columns: [], decisions: "invalid" }, "architecture.decisions"],
-    ["architecture", { title: "Title", columns: [], decisions: [null] }, "architecture.decisions[0]"],
+    [
+      "architecture",
+      { title: "Title", columns: [], caption: " " },
+      "architecture.caption",
+    ],
+    [
+      "architecture",
+      { title: "Title", columns: [], decisions: "invalid" },
+      "architecture.decisions",
+    ],
+    [
+      "architecture",
+      { title: "Title", columns: [], decisions: [null] },
+      "architecture.decisions[0]",
+    ],
     [
       "architecture",
       { title: "Title", columns: [], decisions: [{}] },
@@ -252,7 +299,11 @@ describe("parseProjectData", () => {
     ],
     [
       "architecture",
-      { title: "Title", columns: [], decisions: [{ title: "Choice", description: " " }] },
+      {
+        title: "Title",
+        columns: [],
+        decisions: [{ title: "Choice", description: " " }],
+      },
       "architecture.decisions[0].description",
     ],
     [
@@ -282,7 +333,10 @@ describe("parseProjectData", () => {
       {
         title: "Title",
         columns: [],
-        readMore: { label: "More", links: [{ label: "Docs", href: "http://example.com" }] },
+        readMore: {
+          label: "More",
+          links: [{ label: "Docs", href: "http://example.com" }],
+        },
       },
       "architecture.readMore.links[0].href",
     ],
@@ -290,33 +344,110 @@ describe("parseProjectData", () => {
     ["figures", { title: "" }, "figures.title"],
     ["figures", { title: "Title", eyebrow: " " }, "figures.eyebrow"],
     ["figures", { title: "Title", items: "invalid" }, "figures.items"],
-    ["figures", { title: "Title", items: [{}] }, "figures.items[0].src"],
+    ["figures", { title: "Title", items: [{}] }, "figures.items[0].type"],
     ["figures", { title: "Title", items: [null] }, "figures.items[0]"],
     [
       "figures",
-      { title: "Title", items: [{ src: "a.mp4", alt: "Alt", caption: "Caption" }] },
-      "figures.items[0].src",
+      {
+        title: "Title",
+        items: [{ src: "a.mp4", alt: "Alt", caption: "Caption" }],
+      },
+      "figures.items[0].type",
     ],
     [
       "figures",
       { title: "Title", items: [{ src: "a", alt: "Alt", caption: "Caption" }] },
+      "figures.items[0].type",
+    ],
+    [
+      "figures",
+      {
+        title: "Title",
+        items: [
+          { type: "image", src: "bad-file", alt: "Alt", caption: "Caption" },
+        ],
+      },
       "figures.items[0].src",
     ],
     [
       "figures",
-      { title: "Title", items: [{ src: "a.jpg", alt: " ", caption: "Caption" }] },
+      {
+        title: "Title",
+        items: [
+          { type: "video", src: "poster.png", alt: "Alt", caption: "Caption" },
+        ],
+      },
+      "figures.items[0].src",
+    ],
+    [
+      "figures",
+      {
+        title: "Title",
+        items: [
+          {
+            type: "image",
+            src: "a.jpg",
+            poster: "poster.png",
+            alt: "Alt",
+            caption: "Caption",
+          },
+        ],
+      },
+      "figures.items[0].poster",
+    ],
+    [
+      "figures",
+      {
+        title: "Title",
+        items: [
+          {
+            type: "video",
+            src: "clip.mp4",
+            poster: "clip.mp4",
+            alt: "Alt",
+            caption: "Caption",
+          },
+        ],
+      },
+      "figures.items[0].poster",
+    ],
+    [
+      "figures",
+      {
+        title: "Title",
+        items: [{ type: "image", src: "a.jpg", alt: " ", caption: "Caption" }],
+      },
       "figures.items[0].alt",
     ],
     [
       "figures",
-      { title: "Title", items: [{ src: "a.jpg", alt: "Alt", caption: "" }] },
+      {
+        title: "Title",
+        items: [{ type: "image", src: "a.jpg", alt: "Alt", caption: "" }],
+      },
       "figures.items[0].caption",
     ],
     ["callToAction", null, "callToAction"],
-    ["callToAction", { title: "", text: "Text", links: [] }, "callToAction.title"],
-    ["callToAction", { title: "Title", text: " ", links: [] }, "callToAction.text"],
-    ["callToAction", { title: "Title", text: "Text", links: [] }, "callToAction.links"],
-    ["callToAction", { title: "Title", text: "Text", links: [null] }, "callToAction.links[0]"],
+    [
+      "callToAction",
+      { title: "", text: "Text", links: [] },
+      "callToAction.title",
+    ],
+    [
+      "callToAction",
+      { title: "Title", text: " ", links: [] },
+      "callToAction.text",
+    ],
+    [
+      "callToAction",
+      { title: "Title", text: "Text", links: [] },
+      "callToAction.links",
+    ],
+    [
+      "callToAction",
+      { title: "Title", text: "Text", links: [null] },
+      "callToAction.links[0]",
+    ],
     [
       "callToAction",
       { title: "Title", text: "Text", links: [{}] },
@@ -324,7 +455,13 @@ describe("parseProjectData", () => {
     ],
     [
       "callToAction",
-      { title: "Title", text: "Text", links: [{ label: " ", href: "https://example.com", variant: "primary" }] },
+      {
+        title: "Title",
+        text: "Text",
+        links: [
+          { label: " ", href: "https://example.com", variant: "primary" },
+        ],
+      },
       "callToAction.links[0].label",
     ],
     [
@@ -332,7 +469,9 @@ describe("parseProjectData", () => {
       {
         title: "Title",
         text: "Text",
-        links: [{ label: "Visit", href: "https://example.com", variant: "unknown" }],
+        links: [
+          { label: "Visit", href: "https://example.com", variant: "unknown" },
+        ],
       },
       "callToAction.links[0].variant",
     ],
@@ -394,7 +533,9 @@ describe("parseProjectData", () => {
       throw new Error("Expected parseProjectData to throw");
     } catch (error) {
       expect(error).toBeInstanceOf(Error);
-      expect((error as Error).message).toContain("architecture.decisions[0].link.href");
+      expect((error as Error).message).toContain(
+        "architecture.decisions[0].link.href",
+      );
       expect((error as Error).message).toContain("callToAction.links[0].href");
     }
   });

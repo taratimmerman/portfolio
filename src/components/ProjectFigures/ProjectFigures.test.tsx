@@ -5,11 +5,13 @@ import ProjectFigures from "./ProjectFigures";
 
 const items: FigureItem[] = [
   {
+    type: "image",
     src: "/images/sketch.png",
     alt: "Initial sketch",
     caption: "Early concept sketch",
   },
   {
+    type: "image",
     src: "/images/final.png",
     alt: "Finished design",
     caption: "Final implementation",
@@ -47,7 +49,9 @@ describe("ProjectFigures", () => {
     render(<ProjectFigures items={[items[0]]} />);
 
     expect(screen.getAllByRole("figure")).toHaveLength(1);
-    expect(screen.getByRole("img", { name: "Initial sketch" })).toBeInTheDocument();
+    expect(
+      screen.getByRole("img", { name: "Initial sketch" }),
+    ).toBeInTheDocument();
     expect(screen.getByText("Early concept sketch")).toBeInTheDocument();
   });
 });

@@ -6,6 +6,20 @@ export type VideoMedia = {
   poster?: string;
 };
 export type MediaItem = ImageMedia | VideoMedia;
+export type ImageFigureItem = {
+  type: "image";
+  src: string;
+  alt: string;
+  caption: string;
+};
+export type VideoFigureItem = {
+  type: "video";
+  src: string;
+  alt: string;
+  caption: string;
+  poster?: string;
+};
+export type FigureItem = ImageFigureItem | VideoFigureItem;
 export type ProjectLogoData = { src: string; alt: string };
 export type StatItem = { value: string; label: string };
 export type LinkData = { label: string; href: string };
@@ -29,7 +43,6 @@ export type ArchitectureData = {
   decisions?: DecisionItem[];
   readMore?: { label: string; links: LinkData[] };
 };
-export type FigureItem = { src: string; alt: string; caption: string };
 export type FiguresData = {
   eyebrow?: string;
   title: string;
@@ -95,7 +108,9 @@ function validateLinkData(
     problems.push(`${path}.label: expected a non-empty string`);
   }
   if (!hasHttpsUrl(value.href)) {
-    problems.push(`${path}.href: expected an absolute HTTPS URL without surrounding whitespace`);
+    problems.push(
+      `${path}.href: expected an absolute HTTPS URL without surrounding whitespace`,
+    );
   }
 }
 
@@ -112,13 +127,50 @@ function hasAllowedExtension(
   return extension !== undefined && extensions.includes(extension);
 }
 
+function validateMediaFields(
+  item: Record<string, unknown>,
+  path: string,
+  problems: string[],
+  posterRole: string,
+): void {
+  if (item.type !== "image" && item.type !== "video") {
+    problems.push(`${path}.type: expected "image" or "video"`);
+  }
+  if (!hasNonEmptyTrimmedString(item.alt)) {
+    problems.push(`${path}.alt: expected a non-empty string`);
+  }
+  if (
+    item.type === "image" &&
+    !hasAllowedExtension(item.src, ALLOWED_EXTENSIONS.image)
+  ) {
+    problems.push(`${path}.src: expected an image file extension`);
+  } else if (
+    item.type === "video" &&
+    !hasAllowedExtension(item.src, ALLOWED_EXTENSIONS.video)
+  ) {
+    problems.push(`${path}.src: expected a video file extension`);
+  }
+
+  if (
+    item.type === "video" &&
+    "poster" in item &&
+    !hasAllowedExtension(item.poster, ALLOWED_EXTENSIONS.image)
+  ) {
+    problems.push(`${path}.poster: expected an image file extension`);
+  } else if (item.type !== "video" && "poster" in item) {
+    problems.push(`${path}.poster: ${posterRole}`);
+  }
+}
+
 function isRealDate(value: unknown): value is string {
   if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) {
     return false;
   }
 
   const date = new Date(`${value}T00:00:00.000Z`);
-  return !Number.isNaN(date.getTime()) && date.toISOString().slice(0, 10) === value;
+  return (
+    !Number.isNaN(date.getTime()) && date.toISOString().slice(0, 10) === value
+  );
 }
 
 export function parseProjectData(input: unknown): ProjectData {
@@ -174,30 +226,7 @@ export function parseProjectData(input: unknown): ProjectData {
         return;
       }
 
-      if (item.type !== "image" && item.type !== "video") {
-        problems.push(`${path}.type: expected "image" or "video"`);
-      }
-      if (!hasNonEmptyTrimmedString(item.alt)) {
-        problems.push(`${path}.alt: expected a non-empty string`);
-      }
-      if (item.type === "image" && !hasAllowedExtension(
-        item.src,
-        ALLOWED_EXTENSIONS.image,
-      )) {
-        problems.push(`${path}.src: expected an image file extension`);
-      } else if (item.type === "video" && !hasAllowedExtension(
-        item.src,
-        ALLOWED_EXTENSIONS.video,
-      )) {
-        problems.push(`${path}.src: expected a video file extension`);
-      }
-
-      if (item.type === "video" && "poster" in item &&
-          !hasAllowedExtension(item.poster, ALLOWED_EXTENSIONS.image)) {
-        problems.push(`${path}.poster: expected an image file extension`);
-      } else if (item.type !== "video" && "poster" in item) {
-        problems.push(`${path}.poster: only allowed for video media`);
-      }
+      validateMediaFields(item, path, problems, "only allowed for video media");
     });
   }
 
@@ -240,7 +269,10 @@ export function parseProjectData(input: unknown): ProjectData {
     } else {
       const architecture = input.architecture;
       for (const field of ["eyebrow", "intro", "caption"] as const) {
-        if (field in architecture && !hasNonEmptyTrimmedString(architecture[field])) {
+        if (
+          field in architecture &&
+          !hasNonEmptyTrimmedString(architecture[field])
+        ) {
           problems.push(`architecture.${field}: expected a non-empty string`);
         }
       }
@@ -266,8 +298,13 @@ export function parseProjectData(input: unknown): ProjectData {
             if (!hasNonEmptyTrimmedString(node.label)) {
               problems.push(`${nodePath}.label: expected a non-empty string`);
             }
-            if ("description" in node && !hasNonEmptyTrimmedString(node.description)) {
-              problems.push(`${nodePath}.description: expected a non-empty string`);
+            if (
+              "description" in node &&
+              !hasNonEmptyTrimmedString(node.description)
+            ) {
+              problems.push(
+                `${nodePath}.description: expected a non-empty string`,
+              );
             }
             if (
               "variant" in node &&
@@ -275,7 +312,9 @@ export function parseProjectData(input: unknown): ProjectData {
               node.variant !== "emphasis" &&
               node.variant !== "interface"
             ) {
-              problems.push(`${nodePath}.variant: expected "default", "emphasis", or "interface"`);
+              problems.push(
+                `${nodePath}.variant: expected "default", "emphasis", or "interface"`,
+              );
             }
           });
         });
@@ -310,10 +349,14 @@ export function parseProjectData(input: unknown): ProjectData {
         } else {
           const readMore = architecture.readMore;
           if (!hasNonEmptyTrimmedString(readMore.label)) {
-            problems.push("architecture.readMore.label: expected a non-empty string");
+            problems.push(
+              "architecture.readMore.label: expected a non-empty string",
+            );
           }
           if (!Array.isArray(readMore.links) || readMore.links.length === 0) {
-            problems.push("architecture.readMore.links: expected a non-empty array");
+            problems.push(
+              "architecture.readMore.links: expected a non-empty array",
+            );
           } else {
             readMore.links.forEach((link: unknown, index: number) => {
               validateLinkData(
@@ -348,12 +391,12 @@ export function parseProjectData(input: unknown): ProjectData {
             problems.push(`${path}: expected an object`);
             return;
           }
-          if (!hasAllowedExtension(item.src, ALLOWED_EXTENSIONS.image)) {
-            problems.push(`${path}.src: expected an image file extension`);
-          }
-          if (!hasNonEmptyTrimmedString(item.alt)) {
-            problems.push(`${path}.alt: expected a non-empty string`);
-          }
+          validateMediaFields(
+            item,
+            path,
+            problems,
+            "only allowed for video figures",
+          );
           if (!hasNonEmptyTrimmedString(item.caption)) {
             problems.push(`${path}.caption: expected a non-empty string`);
           }
@@ -373,7 +416,10 @@ export function parseProjectData(input: unknown): ProjectData {
       if (!hasNonEmptyTrimmedString(callToAction.text)) {
         problems.push("callToAction.text: expected a non-empty string");
       }
-      if (!Array.isArray(callToAction.links) || callToAction.links.length === 0) {
+      if (
+        !Array.isArray(callToAction.links) ||
+        callToAction.links.length === 0
+      ) {
         problems.push("callToAction.links: expected a non-empty array");
       } else {
         callToAction.links.forEach((link: unknown, index: number) => {
@@ -385,7 +431,9 @@ export function parseProjectData(input: unknown): ProjectData {
             link.variant !== "secondary" &&
             link.variant !== "tertiary"
           ) {
-            problems.push(`${path}.variant: expected "primary", "secondary", or "tertiary"`);
+            problems.push(
+              `${path}.variant: expected "primary", "secondary", or "tertiary"`,
+            );
           }
         });
       }

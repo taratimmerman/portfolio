@@ -7,19 +7,16 @@ describe("RockPaperScissorsTara", () => {
     render(<RockPaperScissorsTara />);
 
     expect(
-      screen.getByRole("heading", { name: "Rock Paper Scissors Tara" }),
+      screen.getByRole("region", { name: "Rock Paper Scissors Tara" }),
     ).toBeInTheDocument();
     expect(
-      screen.getByRole("region", { name: "Project Title" }),
+      screen.getByRole("region", { name: "Everything crosses an interface" }),
     ).toBeInTheDocument();
     expect(
-      screen.getByRole("region", { name: "Architecture Title" }),
+      screen.getByRole("region", { name: "A culminating project at the end of this course" }),
     ).toBeInTheDocument();
     expect(
-      screen.getByRole("region", { name: "Figures Title" }),
-    ).toBeInTheDocument();
-    expect(
-      screen.getByRole("region", { name: "Call to Action Title" }),
+      screen.getByRole("region", { name: "See it for yourself" }),
     ).toBeInTheDocument();
   });
 });

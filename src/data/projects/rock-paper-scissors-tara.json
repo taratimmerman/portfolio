@@ -1,0 +1,189 @@
+{
+  "id": "rock-paper-scissors-tara",
+  "title": "Rock Paper Scissors Tara",
+  "description": "Arcade-inspired Rock Paper Scissors web app game with a twist.",
+  "releaseDate": "2026-12-22",
+  "logo": {
+    "src": "public/rockPaperScissorsTara/rpst-logo.png",
+    "alt": "Rock Paper Scissors Tara logo"
+  },
+  "tags": [
+    "Web Dev",
+    "Front End",
+    "TypeScript",
+    "Vanilla MVC",
+    "Jest",
+    "Playwright"
+  ],
+  "media": [
+    {
+      "type": "video",
+      "src": "public/rockPaperScissorsTara/rpst-gameplay.mp4",
+      "alt": "Rock Paper Scissors Tara gameplay video",
+      "poster": "public/rockPaperScissorsTara/rpst-gameplay-light.png"
+    },
+    {
+      "type": "image",
+      "src": "public/rockPaperScissorsTara/rpst-gameplay-dark.png",
+      "alt": "Rock Paper Scissors Tara gameplay screenshot in dark mode"
+    },
+    {
+      "type": "image",
+      "src": "public/rockPaperScissorsTara/game-container-sketch.png",
+      "alt": "Early user interface design whiteboard sketch"
+    },
+    {
+      "type": "video",
+      "src": "public/rockPaperScissorsTara/rpst-ui-v1.mp4",
+      "alt": "Early user interface development 1",
+      "poster": "public/rockPaperScissorsTara/rpst-logo.png"
+    },
+    {
+      "type": "video",
+      "src": "public/rockPaperScissorsTara/rpst-ui-v2.mp4",
+      "alt": "Early user interface development 2",
+      "poster": "public/rockPaperScissorsTara/rpst-logo.png"
+    },
+    {
+      "type": "video",
+      "src": "public/rockPaperScissorsTara/rpst-ui-v3.mp4",
+      "alt": "Early user interface development 3",
+      "poster": "public/rockPaperScissorsTara/rpst-logo.png"
+    },
+    {
+      "type": "video",
+      "src": "public/rockPaperScissorsTara/rpst-ui-v4.mp4",
+      "alt": "Early user interface development 4",
+      "poster": "public/rockPaperScissorsTara/rpst-logo.png"
+    },
+    {
+      "type": "video",
+      "src": "public/rockPaperScissorsTara/rpst-ui-v5.mp4",
+      "alt": "Early user interface development 5",
+      "poster": "public/rockPaperScissorsTara/rpst-logo.png"
+    }
+  ],
+  "stats": [
+    { "value": "195", "label": "tickets, one PR each" },
+    { "value": "0", "label": "React (vanilla TypeScript MVC)" },
+    { "value": "Jest + Playwright", "label": "Unit and UI tests" },
+    { "value": "GitHub Actions", "label": "lint, typecheck, test, deploy" }
+  ],
+  "architecture": {
+    "eyebrow": "Architecture",
+    "title": "Everything crosses an interface",
+    "intro": "No framework, so the structure is the point. Views, controller, model, computer opponent and storage only meet through interfaces.",
+    "columns": [
+      [
+        {
+          "label": "Views ×6",
+          "description": "each extends View<T>"
+        }
+      ],
+      [
+        {
+          "label": "Controller",
+          "description": "talks to interfaces only",
+          "variant": "emphasis"
+        }
+      ],
+      [
+        {
+          "label": "Model",
+          "description": "facade over focused state slices"
+        }
+      ],
+      [
+        {
+          "label": "IComputerBrain",
+          "description": "AdaptiveComputer",
+          "variant": "interface"
+        },
+        {
+          "label": "IGameStorage",
+          "description": "localStorage",
+          "variant": "interface"
+        }
+      ]
+    ],
+    "caption": "Component and interface boundaries across the MVC layer.",
+    "decisions": [
+      {
+        "title": "Storage is swappable",
+        "description": "The model depends on an interface, not localStorage. Tests inject a fake; a new backend is one class.",
+        "link": {
+          "label": "Decoupling state from storage →",
+          "href": "https://dev.to/taratimmerman/your-code-isnt-reba-decoupling-state-from-storage-3cjl"
+        }
+      },
+      {
+        "title": "Stats in constant time",
+        "description": "Cached move counts replaced re-scanning history, so the most common move costs three comparisons at any game length.",
+        "link": {
+          "label": "From O(n) to O(1) →",
+          "href": "https://dev.to/taratimmerman/from-on-to-o1-smarter-game-state-for-smarter-code-1fho"
+        }
+      },
+      {
+        "title": "Tests before refactors",
+        "description": "Jest unit tests and Playwright E2E run in CI. One PR per ticket kept every extraction small and green.",
+        "link": {
+          "label": "Mocking localStorage in Jest →",
+          "href": "https://dev.to/taratimmerman/mocking-localstorage-in-jest-wo-breaking-your-brain--4bma"
+        }
+      }
+    ],
+    "readMore": {
+      "label": "Why vanilla MVC first:",
+      "links": [
+        {
+          "label": "Architecture your future self will thank you",
+          "href": "https://dev.to/taratimmerman/architecture-your-future-self-will-thank-you-3p0l"
+        },
+        {
+          "label": "Jest setup for TypeScript",
+          "href": "https://dev.to/taratimmerman/copy-paste-test-a-simple-jest-setup-for-typescript-apps-58hn"
+        }
+      ]
+    }
+  },
+  "figures": {
+    "eyebrow": "Capstone",
+    "title": "A culminating project at the end of this course",
+    "items": [
+      {
+        "type": "video",
+        "src": "public/rockPaperScissorsTara/tara_coding_timelapse.mp4",
+        "alt": "Coding timelapse video",
+        "caption": "Me finishing the 71 hour course."
+      },
+      {
+        "type": "image",
+        "src": "public/rockPaperScissorsTara/javascriptCert.jpg",
+        "alt": "JavaScript certification",
+        "caption": "Certification acheived! Great way to start 2025."
+      }
+    ]
+  },
+  "callToAction": {
+    "title": "See it for yourself",
+    "text": "Play the build, or read the source and CI workflows.",
+    "links": [
+      {
+        "label": "Play live",
+        "href": "https://taratimmerman.github.io/rock-paper-scissors-tara",
+        "variant": "primary"
+      },
+      {
+        "label": "GitHub repo",
+        "href": "https://github.com/taratimmerman/rock-paper-scissors-tara",
+        "variant": "secondary"
+      },
+      {
+        "label": "README",
+        "href": "https://github.com/taratimmerman/rock-paper-scissors-tara#readme",
+        "variant": "tertiary"
+      }
+    ]
+  }
+}
