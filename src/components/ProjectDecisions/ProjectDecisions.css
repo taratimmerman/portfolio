@@ -1,0 +1,42 @@
+.project-decisions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.project-decisions__card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  border: 1px solid var(--border);
+  padding: 24px;
+
+  @media (max-width: 1024px) {
+    padding: 16px;
+  }
+}
+
+.project-decisions__card h3 {
+  overflow-wrap: anywhere;
+  margin: 0;
+  color: var(--text-h);
+  font-size: 18px;
+  font-weight: 400;
+}
+
+.project-decisions__card p {
+  margin: 12px 0 16px;
+}
+
+.project-decisions__link {
+  margin-top: auto;
+}
+
+@media (max-width: 1024px) {
+  .project-decisions {
+    gap: 16px;
+  }
+}
