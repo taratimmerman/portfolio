@@ -45,5 +45,107 @@
       "alt": "Placeholder 7",
       "poster": "placeholders/media-7-poster.svg"
     }
-  ]
+  ],
+  "stats": [
+    { "value": "00", "label": "Stat label 1" },
+    { "value": "00", "label": "Stat label 2" },
+    { "value": "00", "label": "Stat label 3" },
+    { "value": "00", "label": "Stat label 4" }
+  ],
+  "architecture": {
+    "eyebrow": "Section label",
+    "title": "Architecture Title",
+    "intro": "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+    "columns": [
+      [
+        {
+          "label": "Node A",
+          "description": "A short description for Node A."
+        }
+      ],
+      [
+        {
+          "label": "Node B",
+          "variant": "emphasis"
+        }
+      ],
+      [
+        {
+          "label": "Node C"
+        }
+      ],
+      [
+        {
+          "label": "Interface 1",
+          "variant": "interface"
+        },
+        {
+          "label": "Interface 2",
+          "variant": "interface"
+        }
+      ]
+    ],
+    "caption": "A short caption for the architecture diagram.",
+    "decisions": [
+      {
+        "title": "Decision title 1",
+        "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+        "link": { "label": "Link label", "href": "https://example.com/" }
+      },
+      {
+        "title": "Decision title 2",
+        "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+        "link": { "label": "Link label", "href": "https://example.com/" }
+      },
+      {
+        "title": "Decision title 3",
+        "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+        "link": { "label": "Link label", "href": "https://example.com/" }
+      }
+    ],
+    "readMore": {
+      "label": "Further reading:",
+      "links": [
+        { "label": "Link label", "href": "https://example.com/" },
+        { "label": "Link label", "href": "https://example.com/" }
+      ]
+    }
+  },
+  "figures": {
+    "eyebrow": "Section label",
+    "title": "Figures Title",
+    "items": [
+      {
+        "src": "placeholders/media-1.svg",
+        "alt": "Placeholder figure 1",
+        "caption": "A short caption for placeholder figure 1."
+      },
+      {
+        "src": "placeholders/media-2.svg",
+        "alt": "Placeholder figure 2",
+        "caption": "A short caption for placeholder figure 2."
+      }
+    ]
+  },
+  "callToAction": {
+    "title": "Call to Action Title",
+    "text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+    "links": [
+      {
+        "label": "Primary link",
+        "href": "https://example.com/",
+        "variant": "primary"
+      },
+      {
+        "label": "Secondary link",
+        "href": "https://example.com/",
+        "variant": "secondary"
+      },
+      {
+        "label": "Tertiary link",
+        "href": "https://example.com/",
+        "variant": "tertiary"
+      }
+    ]
+  }
 }
